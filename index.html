@@ -1,0 +1,836 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>木光咖啡 MuGuang Café | 在木質光影中，品味慢下來的日常</title>
+    <!-- 引入 Google Fonts: Noto Serif TC (襯線) 與 Noto Sans TC (無襯線) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- 引入 Font Awesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        oat: '#F7F4EF',        // 燕麥奶白 (背景主色)
+                        wood: {
+                            light: '#DFD3C3',  // 淺木色
+                            DEFAULT: '#B08968',// 溫暖原木色
+                            dark: '#7F5539',   // 深木質色
+                        },
+                        coffee: {
+                            DEFAULT: '#3E2723',// 深烘焙咖啡褐
+                            dark: '#261714',   // 極深咖啡色
+                        },
+                        olive: {
+                            light: '#8A9A86',  // 低飽和淺橄欖綠
+                            DEFAULT: '#5F6F52',// 橄欖綠點綴
+                            dark: '#4A5740',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂細微動畫與質感 */
+        body {
+            background-color: #F7F4EF;
+            color: #3E2723;
+            font-family: 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* 玻璃擬態導覽列 */
+        .nav-glass {
+            background-color: rgba(247, 244, 239, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* 淡入動畫 */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 圖片柔和放大效果 */
+        .img-zoom-container {
+            overflow: hidden;
+        }
+        .img-zoom-container img {
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .img-zoom-container:hover img {
+            transform: scale(1.05);
+        }
+
+        /* 隱藏捲軸但保留功能 (用於水平滑動頁籤) */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* 優雅的文字超連結底線展開動畫 */
+        .link-underline {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+        .link-underline::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 1px;
+            background-color: currentColor;
+            transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .link-underline:hover::after {
+            width: 100%;
+        }
+
+        /* 錨點跳轉保留固定導覽列高度 */
+        section[id], footer[id] {
+            scroll-margin-top: 5rem;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-olive selection:text-white">
+
+    <!-- 1. 頂部導覽列 (Navigation) -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 nav-glass border-b border-wood-light/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- 品牌標誌 -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-full bg-coffee text-oat flex items-center justify-center shadow-sm group-hover:bg-olive transition-colors duration-300">
+                        <i class="fa-solid fa-mug-hot text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="block font-serif font-bold text-xl tracking-widest text-coffee">木光咖啡</span>
+                        <span class="block text-[10px] tracking-[0.2em] text-wood-dark uppercase">MuGuang Café</span>
+                    </div>
+                </a>
+
+                <!-- 桌面版選單 -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#story" class="link-underline text-sm font-medium text-coffee hover:text-olive transition-colors tracking-wider">品牌故事</a>
+                    <a href="#space" class="link-underline text-sm font-medium text-coffee hover:text-olive transition-colors tracking-wider">空間體驗</a>
+                    <a href="#menu" class="link-underline text-sm font-medium text-coffee hover:text-olive transition-colors tracking-wider">菜單介紹</a>
+                    <a href="#contact" class="link-underline text-sm font-medium text-coffee hover:text-olive transition-colors tracking-wider">聯絡資訊</a>
+                    <a href="#booking" class="px-5 py-2.5 rounded-full bg-coffee text-oat text-sm font-medium tracking-wider hover:bg-olive transition-all duration-300 shadow-sm hover:shadow-md">
+                        立即訂位
+                    </a>
+                </nav>
+
+                <!-- 手機版漢堡選單按鈕 -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-coffee hover:bg-wood-light/40 focus:outline-none" aria-label="開啟選單">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 手機版展開選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-oat border-t border-wood-light/50 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#story" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-coffee hover:bg-wood-light/30 transition-colors">品牌故事</a>
+            <a href="#space" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-coffee hover:bg-wood-light/30 transition-colors">空間體驗</a>
+            <a href="#menu" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-coffee hover:bg-wood-light/30 transition-colors">菜單介紹</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-coffee hover:bg-wood-light/30 transition-colors">聯絡資訊</a>
+            <div class="pt-2">
+                <a href="#booking" class="mobile-link block w-full text-center px-4 py-3 rounded-full bg-coffee text-oat text-base font-medium hover:bg-olive transition-colors">
+                    立即訂位
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. 首屏主視覺 (Hero Section) -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-coffee-dark">
+        <!-- 背景影像與氛圍漸層 -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1920&q=85" 
+                 alt="木光咖啡 溫暖空間" 
+                 class="w-full h-full object-cover opacity-55"
+                 onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/3E2723/F7F4EF?text=MuGuang+Cafe';">
+            <div class="absolute inset-0 bg-gradient-to-b from-coffee-dark/60 via-coffee-dark/35 to-coffee-dark/75"></div>
+        </div>
+
+        <!-- 主視覺文字內容 -->
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center text-oat">
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-oat/15 backdrop-blur-sm border border-oat/25 mb-8 fade-in">
+                <span class="w-1.5 h-1.5 rounded-full bg-olive-light"></span>
+                <span class="text-xs tracking-[0.25em] uppercase">Taipei Artisan Coffee</span>
+            </div>
+            
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-snug tracking-wider mb-6 drop-shadow-md">
+                在木質光影中，<br class="sm:hidden">品味慢下來的日常
+            </h1>
+            
+            <p class="text-base sm:text-lg text-oat/90 font-light max-w-2xl mx-auto leading-relaxed mb-10 tracking-wide">
+                嚴選產地單品豆小量自家烘焙，結合每日手作溫潤甜點與寬敞的自然採光空間。
+                給自己一個留白的午後，讓咖啡香氣與光影撫慰身心。
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#menu" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-oat text-coffee font-medium tracking-widest hover:bg-wood-light transition-all duration-300 shadow-lg">
+                    探索菜單
+                </a>
+                <a href="#booking" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-olive/90 hover:bg-olive text-oat border border-olive-light/40 font-medium tracking-widest transition-all duration-300 shadow-lg backdrop-blur-sm">
+                    預約座位
+                </a>
+            </div>
+        </div>
+
+        <!-- 向下捲動提示 -->
+        <a href="#story" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-oat/70 hover:text-oat transition-colors flex flex-col items-center gap-2">
+            <span class="text-[11px] tracking-[0.2em] uppercase">Scroll</span>
+            <i class="fa-solid fa-chevron-down animate-bounce text-sm"></i>
+        </a>
+    </section>
+
+    <!-- 3. 品牌故事 (About Us) -->
+    <section id="story" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <!-- 左側圖片組合 -->
+            <div class="lg:col-span-6 relative">
+                <div class="rounded-3xl overflow-hidden shadow-xl img-zoom-container aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5]">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80" 
+                         alt="職人手沖咖啡" 
+                         class="w-full h-full object-cover"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x1000/B08968/F7F4EF?text=Hand+Pour+Coffee';">
+                </div>
+                <!-- 浮動裝飾小卡 -->
+                <div class="hidden sm:block absolute -bottom-6 -right-6 bg-white/95 backdrop-blur p-6 rounded-2xl shadow-xl border border-wood-light/40 max-w-xs">
+                    <p class="font-serif text-lg font-semibold text-coffee mb-1">每日新鮮烘焙</p>
+                    <p class="text-xs text-wood-dark leading-relaxed">堅持小批量淺中焙工藝，完整保留產區風土的花果香氣與甘醇尾韻。</p>
+                </div>
+            </div>
+
+            <!-- 右側故事文字 -->
+            <div class="lg:col-span-6 space-y-6">
+                <div class="flex items-center space-x-3">
+                    <span class="w-10 h-[1px] bg-olive"></span>
+                    <span class="text-xs font-medium tracking-[0.25em] text-olive uppercase">About Us</span>
+                </div>
+                
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee leading-tight tracking-wide">
+                    光影、木質與一杯<br>誠摯的手沖溫度
+                </h2>
+                
+                <div class="space-y-4 text-coffee/80 leading-loose text-sm sm:text-base">
+                    <p>
+                        「木光咖啡 MuGuang Café」誕生於對生活留白的渴望。我們相信，一杯好咖啡不僅是味覺的喚醒，更是一段讓時間放慢下來的儀式。
+                    </p>
+                    <p>
+                        店內空間以溫潤的台灣檜木與橡木為基底，搭配大面落地窗引入的自然採光。隨著晨昏光影推移，木紋展現出不同的溫度與層次。
+                    </p>
+                    <p>
+                        我們堅持與小農莊園直接貿易的單品咖啡豆，由駐店烘豆師每日精準控溫烘焙；同時搭配半開放式廚房新鮮製作的減糖手作甜點，讓每一口都回歸純粹與安心。
+                    </p>
+                </div>
+
+                <!-- 品牌核心價值指標 -->
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-wood-light/60">
+                    <div>
+                        <span class="block font-serif text-2xl sm:text-3xl font-bold text-olive">100%</span>
+                        <span class="text-xs text-wood-dark tracking-wider mt-1 block">自家新鮮烘焙</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-2xl sm:text-3xl font-bold text-olive">每日</span>
+                        <span class="text-xs text-wood-dark tracking-wider mt-1 block">手作減糖甜點</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-2xl sm:text-3xl font-bold text-olive">寬敞</span>
+                        <span class="text-xs text-wood-dark tracking-wider mt-1 block">自然採光留白</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 空間體驗與座位介紹 (Space & Zones) -->
+    <section id="space" class="py-20 sm:py-28 bg-wood-light/25 border-y border-wood-light/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-medium tracking-[0.25em] text-olive uppercase block mb-3">Space & Zones</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee tracking-wide mb-4">空間體驗與座位介紹</h2>
+                <p class="text-sm sm:text-base text-coffee/75 leading-relaxed">
+                    無論您想獨自享受片刻寧靜、專注閱讀工作，或與好友相聚談天，我們為不同情境規劃了剛剛好的距離與光影。
+                </p>
+            </div>
+
+            <!-- 互動式區域頁籤 -->
+            <div class="flex overflow-x-auto no-scrollbar justify-start sm:justify-center gap-2 sm:gap-3 mb-10 pb-2">
+                <button class="space-tab active px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-coffee text-oat shadow-sm" data-zone="bar">
+                    <i class="fa-solid fa-sun mr-2 text-xs"></i>陽光吧檯區
+                </button>
+                <button class="space-tab px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-white/80 text-coffee hover:bg-wood-light/50 border border-wood-light/50" data-zone="table">
+                    <i class="fa-solid fa-laptop mr-2 text-xs"></i>共享長桌工作區
+                </button>
+                <button class="space-tab px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-white/80 text-coffee hover:bg-wood-light/50 border border-wood-light/50" data-zone="sofa">
+                    <i class="fa-solid fa-couch mr-2 text-xs"></i>慵懶沙發區
+                </button>
+                <button class="space-tab px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-white/80 text-coffee hover:bg-wood-light/50 border border-wood-light/50" data-zone="kitchen">
+                    <i class="fa-solid fa-bread-slice mr-2 text-xs"></i>半開放式廚房視覺
+                </button>
+            </div>
+
+            <!-- 區域內容展示卡片 -->
+            <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-wood-light/40">
+                <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                    <!-- 空間照片 -->
+                    <div class="lg:col-span-7 img-zoom-container h-72 sm:h-96 lg:h-[460px]">
+                        <img id="space-img" 
+                             src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80" 
+                             alt="陽光吧檯區" 
+                             class="w-full h-full object-cover transition-opacity duration-300"
+                             onerror="this.onerror=null; this.src='https://placehold.co/1200x800/DFD3C3/3E2723?text=Sunlight+Bar';">
+                    </div>
+                    
+                    <!-- 空間說明 -->
+                    <div class="lg:col-span-5 p-8 sm:p-10 lg:p-12 flex flex-col justify-center">
+                        <div class="inline-flex items-center space-x-2 text-olive text-xs font-medium tracking-widest uppercase mb-3">
+                            <span id="space-tag">適合獨處 · 視覺饗宴</span>
+                        </div>
+                        <h3 id="space-title" class="font-serif text-2xl sm:text-3xl font-bold text-coffee mb-4">陽光吧檯區</h3>
+                        <p id="space-desc" class="text-coffee/80 text-sm sm:text-base leading-relaxed mb-6">
+                            緊鄰大面採光窗與手沖吧檯，您可以在溫潤的實木高腳椅上，近距離欣賞咖啡師精準的注水萃取與義式拉花工藝，空氣中瀰漫著最直接的新鮮豆香，最適合享受一個人的靜謐時光。
+                        </p>
+                        
+                        <!-- 特色標籤 -->
+                        <div id="space-features" class="flex flex-wrap gap-2 mb-8">
+                            <span class="px-3 py-1.5 rounded-lg bg-oat text-wood-dark text-xs font-medium"><i class="fa-solid fa-check text-olive mr-1.5"></i>近距離手沖互動</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-oat text-wood-dark text-xs font-medium"><i class="fa-solid fa-check text-olive mr-1.5"></i>充沛自然採光</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-oat text-wood-dark text-xs font-medium"><i class="fa-solid fa-check text-olive mr-1.5"></i>單人專屬座位</span>
+                        </div>
+                        
+                        <div>
+                            <a href="#booking" id="space-book-btn" class="link-underline text-sm font-medium text-coffee hover:text-olive transition-colors group">
+                                <span>預約此空間座位</span>
+                                <i class="fa-solid fa-arrow-right ml-2 text-xs transform group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 精選菜單 (Menu) -->
+    <section id="menu" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-medium tracking-[0.25em] text-olive uppercase block mb-3">Our Menu</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee tracking-wide mb-4">精選菜單</h2>
+            <p class="text-sm sm:text-base text-coffee/75 leading-relaxed">
+                從精品單品手沖到溫潤手作甜點，每一份餐點皆秉持自然、低負擔與職人精神製作。
+            </p>
+        </div>
+
+        <!-- 分類篩選頁籤 -->
+        <div class="flex overflow-x-auto no-scrollbar justify-start sm:justify-center gap-2 sm:gap-3 mb-12 pb-2">
+            <button class="menu-filter active px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-olive text-oat shadow-sm" data-category="all">
+                全部
+            </button>
+            <button class="menu-filter px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-white text-coffee hover:bg-wood-light/40 border border-wood-light/60" data-category="coffee">
+                義式與單品咖啡
+            </button>
+            <button class="menu-filter px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-white text-coffee hover:bg-wood-light/40 border border-wood-light/60" data-category="special">
+                特調飲品
+            </button>
+            <button class="menu-filter px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-white text-coffee hover:bg-wood-light/40 border border-wood-light/60" data-category="dessert">
+                手作甜點
+            </button>
+            <button class="menu-filter px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-white text-coffee hover:bg-wood-light/40 border border-wood-light/60" data-category="brunch">
+                輕食早午餐
+            </button>
+        </div>
+
+        <!-- 菜單網格 (由 JS 動態渲染) -->
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- JS 將會在此處填入品項 -->
+        </div>
+
+        <!-- 菜單底部行動呼籲連結 -->
+        <div class="text-center mt-12">
+            <a href="#booking" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-coffee text-oat text-sm font-medium tracking-wider hover:bg-olive transition-all duration-300 shadow-sm hover:shadow-md">
+                <span>想品嚐這份風味？立即預約座位</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 6. 互動式線上訂位表單 (Reservation Section) -->
+    <section id="booking" class="py-20 sm:py-28 bg-coffee text-oat relative overflow-hidden">
+                <p class="text-sm sm:text-base text-oat/80 max-w-xl mx-auto leading-relaxed">
+                    為了維護每位客人的休憩品質，建議您提前預約。座位保留 15 分鐘，若有特殊需求歡迎來電告知。
+                </p>
+            </div>
+
+            <div class="bg-oat text-coffee rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <form id="reservation-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- 日期 -->
+                        <div>
+                            <label for="res-date" class="block text-sm font-medium text-coffee mb-2">預約日期</label>
+                            <input type="date" id="res-date" required 
+                                   class="w-full px-4 py-3 rounded-xl bg-white border border-wood-light/70 text-coffee focus:outline-none focus:ring-2 focus:ring-olive focus:border-transparent transition">
+                        </div>
+
+                        <!-- 時段 -->
+                        <div>
+                            <label for="res-time" class="block text-sm font-medium text-coffee mb-2">預約時段</label>
+                            <select id="res-time" required 
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-wood-light/70 text-coffee focus:outline-none focus:ring-2 focus:ring-olive focus:border-transparent transition">
+                                <option value="">請選擇時段</option>
+                                <option value="09:30">09:30（晨光早午餐）</option>
+                                <option value="11:30">11:30（午間時光）</option>
+                                <option value="14:00">14:00（午後咖啡）</option>
+                                <option value="16:00">16:00（傍晚光影）</option>
+                                <option value="18:00">18:00（微醺晚餐前）</option>
+                            </select>
+                        </div>
+
+                        <!-- 人數 -->
+                        <div>
+                            <label for="res-guests" class="block text-sm font-medium text-coffee mb-2">人數</label>
+                            <select id="res-guests" required 
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-wood-light/70 text-coffee focus:outline-none focus:ring-2 focus:ring-olive focus:border-transparent transition">
+                                <option value="1 位">1 位</option>
+                                <option value="2 位" selected>2 位</option>
+                                <option value="3 位">3 位</option>
+                                <option value="4 位">4 位</option>
+                                <option value="5 位以上（需安排長桌）">5 位以上（需安排長桌）</option>
+                            </select>
+                        </div>
+
+                        <!-- 偏好座位區 -->
+                        <div>
+                            <label for="res-zone" class="block text-sm font-medium text-coffee mb-2">偏好座位區</label>
+                            <select id="res-zone" required 
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-wood-light/70 text-coffee focus:outline-none focus:ring-2 focus:ring-olive focus:border-transparent transition">
+                                <option value="陽光吧檯區">陽光吧檯區（適合獨處）</option>
+                                <option value="共享長桌工作區">共享長桌工作區（備有插座）</option>
+                                <option value="慵懶沙發區">慵懶沙發區（適合聚會）</option>
+                                <option value="不限區域，由店家安排">不限區域，由店家安排</option>
+                            </select>
+                        </div>
+
+                        <!-- 聯絡姓名 -->
+                        <div>
+                            <label for="res-name" class="block text-sm font-medium text-coffee mb-2">聯絡姓名</label>
+                            <input type="text" id="res-name" placeholder="例如：林小姐 / 陳先生" required 
+    <!-- 7. 頁尾資訊與聯絡區塊 (Footer & Contact) -->
+    <footer id="contact" class="bg-coffee-dark text-oat/80 pt-16 pb-8 border-t border-wood/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-oat/10">
+                <!-- 品牌簡介與社群媒體連結 -->
+                <div class="md:col-span-1">
+                    <a href="#" class="inline-flex items-center space-x-3 mb-4 group">
+                        <div class="w-9 h-9 rounded-full bg-olive text-oat flex items-center justify-center group-hover:bg-wood transition-colors">
+                            <i class="fa-solid fa-mug-hot text-sm"></i>
+                        </div>
+                        <span class="font-serif font-bold text-xl tracking-widest text-oat group-hover:text-wood-light transition-colors">木光咖啡</span>
+                    </a>
+                    <p class="text-sm leading-relaxed text-oat/70 max-w-xs">
+                        在木質光影中，品味慢下來的日常。我們期待在城市的一隅，為您留一盞溫暖的燈與一杯好咖啡。
+                    </p>
+                    <div class="flex flex-col space-y-2.5 mt-6 text-sm">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="link-underline w-fit text-oat/80 hover:text-wood-light transition-colors group" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram w-5 text-olive-light"></i>
+                            <span>Instagram</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1.5 opacity-60 group-hover:opacity-100 transition-opacity"></i>
+                        </a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="link-underline w-fit text-oat/80 hover:text-wood-light transition-colors group" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f w-5 text-olive-light"></i>
+                            <span>Facebook</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1.5 opacity-60 group-hover:opacity-100 transition-opacity"></i>
+                        </a>
+                        <a href="https://line.me/" target="_blank" rel="noopener noreferrer" class="link-underline w-fit text-oat/80 hover:text-wood-light transition-colors group" aria-label="LINE 官方帳號">
+                            <i class="fa-brands fa-line w-5 text-olive-light"></i>
+                            <span>LINE 官方帳號</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1.5 opacity-60 group-hover:opacity-100 transition-opacity"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 快捷導覽連結 -->
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-oat mb-4 tracking-wider">快速導覽</h4>
+                    <ul class="space-y-3 text-sm text-oat/75">
+                        <li><a href="#story" class="link-underline hover:text-wood-light transition-colors">品牌故事</a></li>
+                        <li><a href="#space" class="link-underline hover:text-wood-light transition-colors">空間體驗</a></li>
+                        <li><a href="#menu" class="link-underline hover:text-wood-light transition-colors">精選菜單</a></li>
+                        <li><a href="#booking" class="link-underline hover:text-wood-light transition-colors">線上訂位</a></li>
+                    </ul>
+                </div>
+
+                <!-- 營業時間 -->
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-oat mb-4 tracking-wider">營業時間</h4>
+                    <ul class="space-y-2.5 text-sm text-oat/75">
+                        <li class="flex justify-between max-w-xs">
+                            <span>週一至週五</span>
+                            <span>09:30 - 19:30</span>
+                        </li>
+                        <li class="flex justify-between max-w-xs">
+                            <span>週六至週日</span>
+                            <span>09:00 - 20:30</span>
+                        </li>
+                        <li class="text-xs text-wood-light/80 pt-2">
+                            * 每月最後一個週二為烘豆公休日
+                        </li>
+                        <li class="pt-3">
+                            <a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%BA%AB%E5%B7%9E%E8%A1%9774%E5%B7%B712%E8%99%9F" 
+                               target="_blank" rel="noopener noreferrer" 
+                               class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-olive/25 hover:bg-olive text-oat text-xs font-medium border border-olive-light/30 transition-colors">
+                                <i class="fa-solid fa-star text-wood-light text-[11px]"></i>
+                                <span>前往 Google 評論</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 聯絡資訊 (含地圖、電話、Email 超連結) -->
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-oat mb-4 tracking-wider">門市資訊</h4>
+                    <ul class="space-y-3.5 text-sm text-oat/75">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-location-dot text-olive-light mt-1"></i>
+                            <a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%BA%AB%E5%B7%9E%E8%A1%9774%E5%B7%B712%E8%99%9F" 
+                               target="_blank" rel="noopener noreferrer" 
+                               class="link-underline text-left hover:text-wood-light transition-colors group">
+                                <span>台北市大安區溫州街 74 巷 12 號 1 樓</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1.5 opacity-60 group-hover:opacity-100"></i>
+                            </a>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-phone text-olive-light"></i>
+                            <a href="tel:+886-2-2365-5412" class="link-underline hover:text-wood-light transition-colors">
+                                (02) 2365-5412
+                            </a>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-envelope text-olive-light"></i>
+                            <a href="mailto:hello@muguangcafe.tw" class="link-underline hover:text-wood-light transition-colors">
+                                hello@muguangcafe.tw
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 版權聲明 -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-oat/50 gap-2">
+                <p>&copy; 2026 木光咖啡 MuGuang Café. All rights reserved.</p>
+                <p>用心烘焙每一份溫柔日常</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript 互動邏輯 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. 手機版選單開關
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. 空間體驗頁籤資料與切換
+            const spaceData = {
+                bar: {
+                    title: '陽光吧檯區',
+                    tag: '適合獨處 · 視覺饗宴',
+                    desc: '緊鄰大面採光窗與手沖吧檯，您可以在溫潤的實木高腳椅上，近距離欣賞咖啡師精準的注水萃取與義式拉花工藝，空氣中瀰漫著最直接的新鮮豆香，最適合享受一個人的靜謐時光。',
+                    img: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80',
+                    features: ['近距離手沖互動', '充沛自然採光', '單人專屬座位'],
+                    zoneValue: '陽光吧檯區'
+                },
+                table: {
+                    title: '共享長桌工作區',
+                    tag: '專注工作 · 閱讀時光',
+                    desc: '採用整塊原木拼接而成的寬敞長桌，每席皆貼心配備隱藏式電源插座與穩定高速 Wi-Fi。柔和的間接照明與恰到好處的桌距，讓您在閱讀或使用筆電工作時依然能保持專注與放鬆。',
+                    img: 'https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1200&q=80',
+                    features: ['每席附電源插座', '高速免費 Wi-Fi', '寬敞舒適桌面'],
+                    zoneValue: '共享長桌工作區'
+                },
+                sofa: {
+                    title: '慵懶沙發區',
+                    tag: '好友聚會 · 放鬆身心',
+                    desc: '低飽和度的亞麻與絨布低背沙發，搭配柔軟抱枕與綠意植栽點綴。這裡的光線最為柔和，非常適合三五好友相聚談天、分享手作甜點，度過沒有壓力與時間限制的午後。',
+                    img: 'https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=80',
+                    features: ['柔軟低背沙發', '適合 3-4 人聚會', '綠意植栽環繞'],
+                    zoneValue: '慵懶沙發區'
+                },
+                kitchen: {
+                    title: '半開放式廚房視覺',
+                    tag: '手作烘焙 · 透明安心',
+                    desc: '透過通透的玻璃與原木窗框，您可以看見甜點師揉製麵團、淋上焦糖與出爐司康的療癒過程。新鮮出爐的奶油與烘焙香氣緩緩飄散在空間裡，讓每一口手作甜點都多了一份透明與安心。',
+                    img: 'https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=1200&q=80',
+                    features: ['每日新鮮現烤', '透明製作環境', '嚴選安心食材'],
+                    zoneValue: '不限區域，由店家安排'
+                }
+            };
+
+            const spaceTabs = document.querySelectorAll('.space-tab');
+            const spaceImg = document.getElementById('space-img');
+            const spaceTitle = document.getElementById('space-title');
+            const spaceTag = document.getElementById('space-tag');
+            const spaceDesc = document.getElementById('space-desc');
+            const spaceFeatures = document.getElementById('space-features');
+            const spaceBookBtn = document.getElementById('space-book-btn');
+            const resZoneSelect = document.getElementById('res-zone');
+
+            let currentZoneValue = '陽光吧檯區';
+
+            spaceTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const zoneKey = tab.getAttribute('data-zone');
+                    const data = spaceData[zoneKey];
+                    if (!data) return;
+
+                    // 更新按鈕樣式
+                    spaceTabs.forEach(t => {
+                        t.classList.remove('bg-coffee', 'text-oat', 'shadow-sm');
+                        t.classList.add('bg-white/80', 'text-coffee', 'border', 'border-wood-light/50');
+                    });
+                    tab.classList.add('bg-coffee', 'text-oat', 'shadow-sm');
+                    tab.classList.remove('bg-white/80', 'text-coffee', 'border', 'border-wood-light/50');
+
+                    // 切換內容與圖片淡入
+                    spaceImg.style.opacity = '0.3';
+                    setTimeout(() => {
+                        spaceImg.src = data.img;
+                        spaceImg.alt = data.title;
+                        spaceImg.style.opacity = '1';
+                    }, 180);
+
+                    spaceTitle.textContent = data.title;
+                    spaceTag.textContent = data.tag;
+                    spaceDesc.textContent = data.desc;
+                    currentZoneValue = data.zoneValue;
+
+                    spaceFeatures.innerHTML = data.features.map(f => 
+                        `<span class="px-3 py-1.5 rounded-lg bg-oat text-wood-dark text-xs font-medium"><i class="fa-solid fa-check text-olive mr-1.5"></i>${f}</span>`
+                    ).join('');
+                });
+            });
+
+            // 點擊「預約此區域座位」時自動幫使用者選好訂位表單的區域
+            spaceBookBtn.addEventListener('click', () => {
+                if (resZoneSelect) {
+                    resZoneSelect.value = currentZoneValue;
+                }
+            });
+
+            // 3. 精選菜單資料與篩選功能
+            const menuItems = [
+                {
+                    name: '木光招牌手沖｜衣索比亞 耶加雪菲',
+                    category: 'coffee',
+                    categoryLabel: '義式與單品咖啡',
+                    desc: '淺中焙。前段散發優雅茉莉花香與白桃甜感，尾韻帶有檸檬紅茶般的清爽酸質。',
+                    price: 180
+                },
+                {
+                    name: '瓜地馬拉 安提瓜 花神',
+                    category: 'coffee',
+                    categoryLabel: '義式與單品咖啡',
+                    desc: '中焙。溫潤的可可堅果香氣交織焦糖甜感，口感圓潤滑順、層次分明。',
+                    price: 170
+                },
+                {
+                    name: '經典燕麥拿鐵',
+                    category: 'coffee',
+                    categoryLabel: '義式與單品咖啡',
+                    desc: '配方中深焙濃縮搭配小農燕麥奶，散發自然穀物香與絲滑奶泡。',
+                    price: 165
+                },
+                {
+                    name: '蜂蜜肉桂海鹽冷萃',
+                    category: 'special',
+                    categoryLabel: '特調飲品',
+                    desc: '18小時低溫萃取咖啡液，揉合台灣龍眼蜜與微鹹海鹽奶霜，點綴現磨肉桂。',
+                    price: 185
+                },
+                {
+                    name: '小山園抹茶柚子氣泡',
+                    category: 'special',
+                    categoryLabel: '特調飲品',
+                    desc: '日本宇治抹茶的回甘茶韻結合酸甜柚子醬與細緻氣泡，清爽解膩。',
+                    price: 175
+                },
+                {
+                    name: '慢煮黑糖生薑歐蕾',
+                    category: 'special',
+                    categoryLabel: '特調飲品',
+                    desc: '手炒黑糖與嫩薑慢火熬煮，搭配香醇鮮奶，暖胃又療癒的無咖啡因首選。',
+                    price: 155
+                },
+                {
+                    name: '海鹽焦糖巴斯克乳酪',
+                    category: 'dessert',
+                    categoryLabel: '手作甜點',
+                    desc: '外層微焦散發焦糖香氣，內芯綿密半熟如冰淇淋般化口，減糖配方不膩口。',
+                    price: 160
+                },
+                {
+                    name: '焙茶戚風奶油蛋糕',
+                    category: 'dessert',
+                    categoryLabel: '手作甜點',
+                    desc: '鬆軟濕潤的京都焙茶戚風體，夾層搭配輕盈動物性鮮奶油與核桃碎。',
+                    price: 170
+                },
+                {
+                    name: '溫烤海鹽奶油司康（雙顆）',
+                    category: 'dessert',
+                    categoryLabel: '手作甜點',
+                    desc: '每日清晨現烤出爐，外酥內鬆，附贈自製覆盆子果醬與發酵奶油。',
+                    price: 140
+                },
+                {
+                    name: '迷迭香雞肉酸種吐司',
+                    category: 'brunch',
+                    categoryLabel: '輕食早午餐',
+                    desc: '天然酵母酸種麵包佐舒肥迷迭香嫩雞、嫩炒蛋與當季油醋沙拉。',
+                    price: 290
+                },
+                {
+                    name: '野菇松露半熟蛋可頌盤',
+                    category: 'brunch',
+                    categoryLabel: '輕食早午餐',
+                    desc: '酥脆法式可頌搭配黑松露炒野菇與有機溫泉蛋，附上綜合烤時蔬。',
+                    price: 270
+                },
+                {
+                    name: '酪梨煙燻鮭魚開放三明治',
+                    category: 'brunch',
+                    categoryLabel: '輕食早午餐',
+                    desc: '新鮮酪梨泥與煙燻鮭魚鋪滿全麥鄉村麵包，灑上檸檬皮與現磨黑胡椒。',
+                    price: 310
+                }
+            ];
+
+            const menuGrid = document.getElementById('menu-grid');
+            const filterButtons = document.querySelectorAll('.menu-filter');
+
+            function renderMenu(filterCategory) {
+                const filtered = filterCategory === 'all' 
+                    ? menuItems 
+                    : menuItems.filter(item => item.category === filterCategory);
+
+                menuGrid.innerHTML = filtered.map(item => `
+                    <div class="bg-white rounded-2xl p-6 border border-wood-light/40 shadow-sm hover:shadow-md hover:border-olive/40 transition-all duration-300 fade-in flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-3 mb-2">
+                                <span class="text-[11px] font-medium tracking-wider text-olive bg-olive/10 px-2.5 py-0.5 rounded-full">
+                                    ${item.categoryLabel}
+                                </span>
+                                <span class="font-serif font-bold text-lg text-coffee">
+                                    NT$ ${item.price}
+                                </span>
+                            </div>
+                            <h3 class="font-serif text-lg font-bold text-coffee mt-3 mb-2">
+                                ${item.name}
+                            </h3>
+                            <p class="text-sm text-coffee/75 leading-relaxed">
+                                ${item.desc}
+                            </p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // 初始渲染全部菜單
+            renderMenu('all');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const category = btn.getAttribute('data-category');
+
+                    // 更新按鈕樣式
+                    filterButtons.forEach(b => {
+                        b.classList.remove('bg-olive', 'text-oat', 'shadow-sm');
+                        b.classList.add('bg-white', 'text-coffee', 'border', 'border-wood-light/60');
+                    });
+                    btn.classList.add('bg-olive', 'text-oat', 'shadow-sm');
+                    btn.classList.remove('bg-white', 'text-coffee', 'border', 'border-wood-light/60');
+
+                    renderMenu(category);
+                });
+            });
+
+            // 4. 線上訂位表單處理
+            const resDateInput = document.getElementById('res-date');
+            // 設定日期最小值為今天
+            const today = new Date().toISOString().split('T')[0];
+            resDateInput.setAttribute('min', today);
+            resDateInput.value = today;
+
+            const reservationForm = document.getElementById('reservation-form');
+            const reservationSuccess = document.getElementById('reservation-success');
+            const confirmationDetails = document.getElementById('confirmation-details');
+            const resetReservationBtn = document.getElementById('reset-reservation-btn');
+
+            reservationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const date = document.getElementById('res-date').value;
+                const time = document.getElementById('res-time').value;
+                const guests = document.getElementById('res-guests').value;
+                const zone = document.getElementById('res-zone').value;
+                const name = document.getElementById('res-name').value;
+                const phone = document.getElementById('res-phone').value;
+
+                confirmationDetails.innerHTML = `
+                    親愛的 <strong>${name}</strong> 您好，我們已為您保留以下時段的座位：<br>
+                    • <strong>日期與時間：</strong>${date} ${time}<br>
+                    • <strong>預約人數：</strong>${guests}<br>
+                    • <strong>偏好區域：</strong>${zone}<br>
+                    • <strong>聯絡電話：</strong>${phone}<br>
+                    <span class="block mt-2 text-xs text-coffee/70">※ 座位將為您保留 15 分鐘，期待您的光臨！</span>
+                `;
+
+                reservationForm.classList.add('hidden');
+                reservationSuccess.classList.remove('hidden');
+            });
+
+            resetReservationBtn.addEventListener('click', () => {
+                reservationForm.reset();
+                resDateInput.value = today;
+                reservationSuccess.classList.add('hidden');
+                reservationForm.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
+```
